@@ -1,5 +1,4 @@
 :root {
-  --content-bg-color: #EEDEC5;
   --content-accent-color: #0075ac;
   --content-text-fill: #252525;
   --content-fill-color: #eef863;
@@ -27,9 +26,7 @@
 
 .header {
   grid-column: 1 / -1;
-  min-height: auto;
   margin-bottom: -22px;
-  background: transparent;
   color: #090909;
   font-family: Arial, sans-serif;
 }
@@ -91,7 +88,6 @@
 }
 
 .header-search input:focus {
-  border: 0;
   box-shadow: 0 0 0 2px rgba(74, 169, 215, 0.12);
 }
 
@@ -131,7 +127,6 @@
 
 .header-user {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 12px;
 }
@@ -144,12 +139,13 @@
   background: #d4d6d8;
 }
 
-.header-greeting {
+.greeting-container {
+  grid-column: 1 / -1;
   position: relative;
-  margin: 70px 0 50px 0px;
+  margin: 70px 0 28px;
 }
 
-.header-greeting h1 {
+.greeting {
   margin: 0;
   font-family: 'Inria Serif', serif;
   font-size: 38px;
@@ -158,11 +154,11 @@
   letter-spacing: -0.5px;
 }
 
-.header-greeting h1 span {
+.greeting span {
   color: #0075ac;
 }
 
-.header-greeting p {
+.hook {
   margin: 12px 0 0;
   color: #3d3d3d;
   font-family: 'Inria Serif', serif;
@@ -212,7 +208,7 @@
   line-height: 1.2;
 }
 
-.balance-change, .balance-change.value {
+.balance-change {
   margin: 0;
   color: #777;
   font-size: 14px;
@@ -220,10 +216,6 @@
 
 .balance-change.positive {
   color: #38a84a;
-}
-
-.balance-change.negative {
-  color: #e52c36;
 }
 
 .balance-date {
@@ -261,7 +253,6 @@
 }
 
 .category-name,
-.category-change,
 .category-share {
   position: absolute;
   z-index: 1;
@@ -272,15 +263,6 @@
   color: var(--content-text-fill);
 }
 
-.category-change {
-  right: 50px;
-}
-
-.category-change.positive {
-  color: #38a84a;
-}
-
-.category-change.negative,
 .expense-amount {
   color: #e52c36;
 }
@@ -333,8 +315,7 @@
 
 @media (max-width: 760px) {
   .header {
-    min-height: 500px;
-    padding: 28px 24px 40px;
+    padding: 28px 24px 0;
   }
 
   .header-top {
@@ -377,25 +358,15 @@
     flex-basis: 48px;
   }
 
-  .header-greeting {
+  .greeting-container {
     margin-top: 56px;
+    padding: 0 24px 40px;
   }
 
-  .header-greeting h1 {
+  .greeting {
     font-size: clamp(30px, 9vw, 38px);
   }
 
-  .header-divider {
-    margin-top: 36px;
-  }
-
-  .header-motivation {
-    margin-top: 36px;
-  }
-
-  .header-motivation blockquote {
-    font-size: clamp(26px, 7vw, 36px);
-  }
 }
 
 @media (max-width: 580px) {

@@ -46,11 +46,12 @@ export function Home() {
             </div>
           </div>
 
-          <div className="header-greeting">
-            <h1>Good morning, <span>username</span>!</h1>
-            <p>Have you received your stipend yet?</p>
-          </div>
         </header>
+
+        <div className="greeting-container">
+          <h1 className="greeting">Good morning, <span>username</span>!</h1>
+          <p className="hook">Have you received your stipend yet?</p>
+        </div>
 
         <article className="content-card balance-card">
           <h2>Net Worth</h2>
