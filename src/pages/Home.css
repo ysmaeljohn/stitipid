@@ -1,0 +1,15 @@
+.home {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #fdf5e8;
+}
+
+.home-main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}

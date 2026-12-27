@@ -1,0 +1,157 @@
+:root {
+  --content-bg-color: #EEDEC5;
+  --content-accent-color: #0075ac;
+  --content-text-fill: #e2e2e2;
+}
+
+.content-container {
+  display: grid;
+  grid-template-columns:1fr 2fr 1fr;
+  align-content: start;
+  gap: 22px;
+  min-height: max(260px, calc(100vh - 500px));
+  padding: 18px;
+ background: transparent;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+.content-card {
+  min-width: 0;
+  min-height: 155px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.content-card h2 {
+  margin: 0 0 14px;
+  color: var(--content-accent-color);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.balance-card {
+  position: relative;
+}
+
+.balance-amount {
+  margin: -7px 0 4px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.balance-change {
+  margin: 0;
+  color: #38a84a;
+  font-size: 11px;
+}
+
+.balance-date {
+  position: absolute;
+  right: 18px;
+  bottom: 9px;
+  left: 18px;
+  margin: 0;
+  color: #777;
+  font-size: 11px;
+}
+
+.category-list,
+.expense-list {
+  display: grid;
+  gap: 14px;
+}
+
+.category-meter {
+  position: relative;
+  display: flex;
+  height: 30px;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eee;
+  font-size: 12px;
+}
+
+.category-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--content-accent-color);
+}
+
+.category-name,
+.category-change,
+.category-share {
+  position: absolute;
+  z-index: 1;
+}
+
+.category-name {
+  left: 12px;
+  color: var(--content-text-fill);
+}
+
+.category-change {
+  right: 50px;
+}
+
+.category-change.positive {
+  color: #38a84a;
+}
+
+.category-change.negative,
+.expense-amount {
+  color: #e52c36;
+}
+
+.category-share {
+  right: 12px;
+  color: #555;
+}
+
+.expense-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expense-item {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: #eee;
+  color: #555;
+  font-size: 12px;
+}
+
+.expense-amount {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .content-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expenses-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 580px) {
+  .content-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .expenses-card {
+    grid-column: auto;
+  }
+}
