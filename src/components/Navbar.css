@@ -54,10 +54,14 @@
 .navbar-button svg {
   width: clamp(24px, 3.125vh, 32px);
   height: clamp(24px, 3.125vh, 32px);
+  stroke: grey;
 }
 
 .navbar-button.is-active {
   background: #70d0f8;
+  svg {
+    stroke: #2e2e2e;
+  }
 }
 
 .navbar-footer {
