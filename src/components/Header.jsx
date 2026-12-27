@@ -25,15 +25,17 @@ export function Header() {
         <div className="header-title">Home</div>
 
         <div className="header-actions">
-          <label className="header-search">
-            <span className="sr-only">Search</span>
-            <input type="search" placeholder="Search" />
-            <SearchIcon />
-          </label>
+          <div className="header-search-notif-container">
+            <label className="header-search">
+              <span className="sr-only">Search</span>
+              <input type="search" placeholder="Search" />
+              <SearchIcon />
+            </label>
 
-          <button className="header-icon-button" type="button" aria-label="Notifications">
-            <BellIcon />
-          </button>
+            <button className="header-icon-button" type="button" aria-label="Notifications">
+              <BellIcon />
+            </button>
+          </div>
 
           <div className="header-user">
             <span className="header-user-name">Juan Dela Cruz</span>

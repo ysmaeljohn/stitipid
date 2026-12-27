@@ -32,6 +32,12 @@
   gap: 28px;
 }
 
+.header-search-notif-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .header-search {
   position: relative;
   width: 418px;
@@ -57,8 +63,8 @@
 }
 
 .header-search input:focus {
-  border-color: #74bfe2;
-  box-shadow: 0 0 0 3px rgba(74, 169, 215, 0.12);
+  border: 0;
+  box-shadow: 0 0 0 2px rgba(74, 169, 215, 0.12);
 }
 
 .header-search svg {
