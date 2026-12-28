@@ -2,6 +2,7 @@ import { openingBalance, transactions } from '../../data/transactions';
 import { savings } from '../../data/savings';
 import dayjs from 'dayjs';
 import { formatCurrency } from '../../../utils/formatCurrency';
+import './Cards.css';
 
 function FlowIcon({ direction }) {
   return (

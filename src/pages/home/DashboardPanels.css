@@ -1,0 +1,145 @@
+.dashboard-panels {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  min-height: 245px;
+  padding: 20px;
+  border: 1px solid #e8ebf1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(27, 38, 63, 0.035);
+}
+
+.dashboard-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dashboard-card h2 {
+  margin: 0;
+  color: #536076;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-card-heading h2 {
+  color: #202b40;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dashboard-card-heading p {
+  margin: 5px 0 0;
+  color: #8791a3;
+  font-size: 12px;
+}
+
+.card-heading-icon,
+.expense-item-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.card-heading-icon {
+  width: 34px;
+  height: 34px;
+  background: #eef0ff;
+  color: #4d50bd;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.expense-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-empty {
+  margin: 0;
+  padding: 20px 0;
+  color: #8791a3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.expense-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #eff1f5;
+}
+
+.expense-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.expense-item-icon {
+  width: 36px;
+  height: 36px;
+  background: #f0f2f8;
+  color: #49516c;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.expense-item-details {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.expense-name {
+  overflow: hidden;
+  color: #303b50;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-category {
+  color: #8791a3;
+  font-size: 11px;
+}
+
+.expense-amount {
+  color: #c94f49;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 850px) {
+  .dashboard-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .dashboard-panels {
+    gap: 14px;
+  }
+
+  .dashboard-card {
+    min-height: 210px;
+    padding: 18px;
+  }
+}

@@ -1,5 +1,6 @@
 import { CategoryBreakdown } from './CategoryBreakdown';
 import { RecentExpenses } from './RecentExpenses';
+import './DashboardPanels.css';
 
 export function DashboardPanels({ categoryBreakdown, todaysExpenses, today }) {
   return (

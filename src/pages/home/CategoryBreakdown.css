@@ -1,0 +1,62 @@
+.category-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.category-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #465166;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.category-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7275dc;
+}
+
+.category-dot.category-transport,
+.category-fill.category-transport {
+  background: #53a9a0;
+}
+
+.category-dot.category-transfers,
+.category-fill.category-transfers {
+  background: #edac59;
+}
+
+.category-total {
+  color: #465166;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.category-meter {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef0f4;
+}
+
+.category-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #7275dc;
+}

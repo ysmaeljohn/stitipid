@@ -1,4 +1,5 @@
 import { formatCurrency } from '../../../utils/formatCurrency';
+import './CategoryBreakdown.css';
 
 export function CategoryBreakdown({ categoryBreakdown }) {
   return (
