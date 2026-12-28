@@ -4,31 +4,8 @@ import { Navbar } from "../components/Navbar";
 import { transactions } from "../data/transactions";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatTransactionDate } from "../../utils/formatDate";
+import { exportCSVTransactions } from "../../utils/csvExport";
 import "./Transactions.css";
-
-function exportTransactions(rows) {
-  const columns = ["Date occurred", "Method", "Category", "Type", "Amount"];
-  const csvValue = (value) => `"${String(value).replaceAll('"', '""')}"`;
-  const csv = [
-    columns,
-    ...rows.map(({ date, method, category, type, amountValue }) => [
-      date,
-      method,
-      category,
-      type,
-      formatCurrency(amountValue),
-    ]),
-  ]
-    .map((row) => row.map(csvValue).join(","))
-    .join("\r\n");
-  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  const downloadLink = document.createElement("a");
-
-  downloadLink.href = url;
-  downloadLink.download = "transactions.csv";
-  downloadLink.click();
-  URL.revokeObjectURL(url);
-}
 
 export function Transactions() {
   const [selectedDate, setSelectedDate] = useState("");
@@ -126,7 +103,7 @@ export function Transactions() {
               <button
                 className="activity-button export-button"
                 type="button"
-                onClick={() => exportTransactions(filteredTransactions)}
+                onClick={() => exportCSVTransactions(filteredTransactions)}
               >
                 Export CSV
               </button>
