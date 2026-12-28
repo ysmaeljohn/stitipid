@@ -10,6 +10,7 @@ import { getLocalDateString } from '../../../utils/getDate';
 import './Home.css';
 
 function getCategoryBreakdown(expenses) {
+  // total for each category
   const totals = expenses.reduce((categories, transaction) => {
     categories.set(
       transaction.category,
@@ -18,8 +19,10 @@ function getCategoryBreakdown(expenses) {
     return categories;
   }, new Map());
 
+  // total expenses for the month
   const totalExpenses = expenses.reduce((total, transaction) => total + transaction.amountValue, 0);
 
+  // converts Map into an array of objects with name, amount, and share properties, sorted by amount descending
   return [...totals.entries()]
     .map(([name, amount]) => ({
       name,
