@@ -111,7 +111,9 @@ export function Navbar() {
 
   return (
     <aside className="navbar" aria-label="Main sidebar">
-      <div className="navbar-avatar" aria-hidden="true" />
+      <div className="navbar-avatar" aria-hidden="true">
+        <img src="/images/StiTipid logo.png" alt="StiTipid logo" />
+      </div>
 
       <nav className="navbar-links" aria-label="Main navigation">
         {navigationItems.map(({ label, icon, link}) => {

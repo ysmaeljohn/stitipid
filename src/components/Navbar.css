@@ -26,7 +26,14 @@
   flex: 0 0 auto;
   margin-top: clamp(10px, 5.18vh, 53px);
   border-radius: 50%;
-  background: #d8d8d8;
+  background: transparent;
+}
+
+.navbar-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .navbar-links {
