@@ -32,8 +32,9 @@ const navigationItems = [
     ),
   },
   {
-    label: 'Cards',
-    link: '/cards',
+    label: 'Savings goals',
+    link: '/savings',
+
     icon: (
       <svg {...iconProps}>
         <rect x="2.5" y="6" width="27" height="20" rx="3" />
@@ -42,8 +43,8 @@ const navigationItems = [
     ),
   },
   {
-    label: 'Savings goals',
-    link: '/savings-goals',
+    label: 'Cards',
+    link: '/cards',
     icon: (
       <svg {...iconProps}>
         <path d="M23.5 5.5A13 13 0 1 0 28 15" />
@@ -116,7 +117,7 @@ export function Navbar() {
       </div>
 
       <nav className="navbar-links" aria-label="Main navigation">
-        {navigationItems.map(({ label, icon, link}) => {
+        {navigationItems.map(({ label, icon, link }) => {
           const active = pathname === link;
 
           return (

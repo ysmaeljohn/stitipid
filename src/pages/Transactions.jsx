@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Header } from "../components/Header";
 import { Navbar } from "../components/Navbar";
-import { NewTransaction } from "./NewTransaction";
+import { NewTransaction } from "./transactions/NewTransaction";
 import { transactions } from "../data/transactions";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { formatTransactionDate } from "../../utils/formatTransactionDate";

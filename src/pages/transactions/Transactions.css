@@ -10,14 +10,14 @@
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 12px 40px 40px;
+  padding: 82px 40px 40px;
 }
 
 .transactions-title {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin: 22px 0 22px;
+  margin: 0 0 22px;
 }
 
 .transactions-title h1 {
@@ -372,11 +372,11 @@
 
 @media (max-width: 600px) {
   .transactions-main {
-    padding: 12px 16px 28px;
+    padding: 76px 16px 28px;
   }
 
   .transactions-title {
-    margin-top: 12px;
+    margin-top: 0;
   }
 
   .activity-toolbar {

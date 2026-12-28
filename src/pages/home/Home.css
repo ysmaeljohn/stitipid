@@ -14,7 +14,7 @@
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 12px 40px 40px;
+  padding: 82px 40px 40px;
 }
 
 @media (max-width: 1100px) {
@@ -22,80 +22,12 @@
     padding-right: 28px;
     padding-left: 28px;
   }
-
-  .header {
-    padding-right: 40px;
-    padding-left: 30px;
-  }
-
-  .header-actions {
-    gap: 18px;
-  }
-
-  .header-search {
-    width: min(330px, 32vw);
-  }
-
-  .header-user-name {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 760px) {
-  .header {
-    padding: 28px 24px 0;
-  }
-
-  .header-top {
-    height: auto;
-  }
-
-  .header-title {
-    padding-top: 12px;
-  }
-
-  .header-actions {
-    height: 48px;
-    gap: 10px;
-  }
-
-  .header-search {
-    width: 48px;
-  }
-
-  .header-search input {
-    padding: 0;
-    color: transparent;
-  }
-
-  .header-search input::placeholder {
-    color: transparent;
-  }
-
-  .header-search svg {
-    right: 11px;
-  }
-
-  .header-user-name {
-    display: none;
-  }
-
-  .header-avatar {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
-  }
 }
 
 @media (max-width: 580px) {
   .home-main {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding: 12px 18px 26px;
+    padding: 76px 18px 26px;
   }
-
-  .header {
-    margin-bottom: -14px;
-  }
-
 }

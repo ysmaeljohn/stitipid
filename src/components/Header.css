@@ -1,6 +1,15 @@
 .header {
-  grid-column: 1 / -1;
-  margin-bottom: -22px;
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: clamp(64px, 8.33vh, 96px);
+  display: flex;
+  height: 70px;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 40px;
+  background: transparent;
   color: #090909;
   font-family: Arial, sans-serif;
 }
@@ -15,7 +24,7 @@
   display: flex;
   height: 58px;
   align-items: center;
-  justify-content: right;
+  justify-content: flex-end;
   gap: 28px;
 }
 
@@ -99,4 +108,69 @@
   flex: 0 0 36px;
   border-radius: 50%;
   background: #d4d6d8;
+}
+
+@media (max-width: 1100px) {
+  .header {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .header-actions {
+    gap: 18px;
+  }
+
+  .header-search {
+    width: min(330px, 32vw);
+  }
+
+  .header-user-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    height: 64px;
+    padding: 8px 24px;
+  }
+
+  .header-actions {
+    height: 48px;
+    gap: 10px;
+  }
+
+  .header-search {
+    width: 48px;
+  }
+
+  .header-search input {
+    padding: 0;
+    color: transparent;
+  }
+
+  .header-search input::placeholder {
+    color: transparent;
+  }
+
+  .header-search svg {
+    right: 11px;
+  }
+
+  .header-user-name {
+    display: none;
+  }
+
+  .header-avatar {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+}
+
+@media (max-width: 580px) {
+  .header {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
 }
