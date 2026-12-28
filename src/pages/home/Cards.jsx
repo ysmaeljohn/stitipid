@@ -1,4 +1,5 @@
 import { openingBalance, transactions } from '../../data/transactions';
+import { savings } from '../../data/savings';
 import dayjs from 'dayjs';
 import { formatCurrency } from '../../../utils/formatCurrency';
 
@@ -9,6 +10,12 @@ function FlowIcon({ direction }) {
         <path d="M7 17 17 7M7 7h10v10" />
       ) : direction === 'down' ? (
         <path d="m7 7 10 10M7 17h10V7" />
+      ) : direction === 'savings' ? (
+        <>
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="m14.1 9.9 5-5m-1 0h1v1" />
+        </>
       ) : (
         <>
           <rect x="3.5" y="6" width="17" height="13" rx="2.5" />
@@ -39,6 +46,7 @@ export function Cards({ selectedMonth }) {
     .filter((transaction) => transaction.direction === 'expense');
   const expenseTotal = expenses.reduce((total, transaction) => total + transaction.amountValue, 0);
   const balance = openingBalance + allCompletedIncome - allCompletedExpenses;
+  const totalSaved = savings.reduce((total, goal) => total + goal.savedAmount, 0);
 
   const summaryCards = [
     {
@@ -65,10 +73,18 @@ export function Cards({ selectedMonth }) {
       icon: 'down',
       type: 'expenses',
     },
+    {
+      label: 'Net Saved',
+      amount: totalSaved,
+      period: 'Across all goals',
+      detail: 'Total saved toward your goals',
+      icon: 'savings',
+      type: 'saved',
+    },
   ];
 
   return (
-    <div className="summary-grid" aria-label="Balance, income, and expenses">
+    <div className="summary-grid" aria-label="Balance, income, expenses, and net saved">
       {summaryCards.map(({ label, amount, period, detail, icon, type }) => (
         <article className={`summary-card summary-${type}`} key={label}>
           <div className="summary-card-top">

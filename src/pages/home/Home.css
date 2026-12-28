@@ -25,7 +25,7 @@
 }
 
 .summary-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .summary-card,
@@ -85,9 +85,18 @@
   color: #238457;
 }
 
+.summary-saved .summary-amount {
+  color: #238457;
+}
+
 .summary-expenses .summary-icon {
   background: #fff0ef;
   color: #ce554e;
+}
+
+.summary-saved .summary-icon {
+  background: #eaf7ef;
+  color: #238457;
 }
 
 .summary-icon svg {
@@ -303,10 +312,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .summary-card:first-child {
-    grid-column: 1 / -1;
-  }
-
   .dashboard-panels {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -376,10 +381,6 @@
 
   .summary-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .summary-card:first-child {
-    grid-column: auto;
   }
 
   .summary-card {
