@@ -8,6 +8,7 @@ export function Transactions() {
       <Navbar />
       <main className="transactions-main">
         <Header />
+        <h1>Transactions</h1>
       </main>
     </div>
   )

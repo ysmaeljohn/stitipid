@@ -12,3 +12,8 @@
   min-height: 100dvh;
   padding: 12px 40px;
 }
+
+.transactions-main h1 {
+  margin: 48px 28px;
+  color: #545454;
+}

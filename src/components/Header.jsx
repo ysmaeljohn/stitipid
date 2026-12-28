@@ -3,9 +3,6 @@ import './Header.css';
 export function Header() {
   return (
     <header className="header">
-      <div className="header-top">
-        <div className="header-title">Home</div>
-
         <div className="header-actions">
           <div className="header-search-notif-container">
             <label className="header-search">
@@ -30,8 +27,6 @@ export function Header() {
             <div className="header-avatar" aria-label="Juan Dela Cruz profile" />
           </div>
         </div>
-      </div>
-
-    </header>
+      </header>
   )
 }

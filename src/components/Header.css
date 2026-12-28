@@ -1,4 +1,3 @@
-
 .header {
   grid-column: 1 / -1;
   margin-bottom: -22px;
@@ -6,29 +5,17 @@
   font-family: Arial, sans-serif;
 }
 
-.header-top {
-  display: flex;
-  height: 58px;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.header-title, .header-user-name {
+.header-user-name {
   font-size: 16px;
   font-weight: 700;
   line-height: 1;
-}
-
-.header-title {
-  display: flex;
-  align-items: center;
-  height: 100%;
 }
 
 .header-actions {
   display: flex;
   height: 58px;
   align-items: center;
+  justify-content: right;
   gap: 28px;
 }
 
