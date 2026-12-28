@@ -3,7 +3,7 @@ import { Header } from "../components/Header";
 import { Navbar } from "../components/Navbar";
 import { transactions } from "../data/transactions";
 import { formatCurrency } from "../../utils/formatCurrency";
-import { formatTransactionDate } from "../../utils/formatDate";
+import { formatTransactionDate } from "../../utils/formatTransactionDate";
 import { exportCSVTransactions } from "../../utils/csvExport";
 import "./Transactions.css";
 

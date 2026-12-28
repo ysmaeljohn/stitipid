@@ -1,26 +1,11 @@
 import { Header } from '../../components/Header';
 import { Navbar } from '../../components/Navbar';
 import { openingBalance, transactions } from '../../data/transactions';
+import dayjs from 'dayjs';
 import { Greetings } from './Greetings';
+import { formatCurrency } from '../../../utils/formatCurrency';
+import { getLocalDateString } from '../../../utils/getDate';
 import './Home.css';
-
-const currencyFormatter = new Intl.NumberFormat('en-PH', {
-  style: 'currency',
-  currency: 'PHP',
-  minimumFractionDigits: 2,
-});
-
-function getLocalDateString(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-}
-
-function formatCurrency(amount) {
-  return currencyFormatter.format(amount);
-}
 
 function FlowIcon({ direction }) {
   return (
@@ -59,14 +44,9 @@ function getCategoryBreakdown(expenses) {
 }
 
 export function Home() {
-  const currentDate = new Date();
-  const currentMonthLabel = new Intl.DateTimeFormat('en', {
-    month: 'long',
-    year: 'numeric',
-  }).format(currentDate);
-  const currentMonthKey = `${currentDate.getFullYear()}-${String(
-    currentDate.getMonth() + 1,
-  ).padStart(2, '0')}`;
+  const currentDate = dayjs();
+  const currentMonthLabel = currentDate.format('MMMM YYYY');
+  const currentMonthKey = currentDate.format('YYYY-MM');
   const currentMonthTransactions = transactions.filter((transaction) => (
     transaction.date.startsWith(currentMonthKey)
   ));
@@ -83,7 +63,7 @@ export function Home() {
     .filter((transaction) => transaction.direction === 'expense')
     .reduce((total, transaction) => total + transaction.amountValue, 0);
   const balance = openingBalance + allCompletedIncome - allCompletedExpenses;
-  const today = getLocalDateString(new Date());
+  const today = getLocalDateString();
   const todaysExpenses = expenses.filter((transaction) => transaction.date === today);
   const categoryBreakdown = getCategoryBreakdown(expenses);
   const summaryCards = [
@@ -185,11 +165,7 @@ export function Home() {
                 <h2>Recent Expenses</h2>
                 <p>
                   <time dateTime={today}>
-                    {new Intl.DateTimeFormat('en', {
-                      weekday: 'long',
-                      month: 'long',
-                      day: 'numeric',
-                    }).format(new Date(`${today}T00:00:00`))}
+                    {dayjs(today).format('dddd, MMMM D')}
                   </time>
                 </p>
               </div>

@@ -1,7 +1,9 @@
+import dayjs from 'dayjs';
 import './Greetings.css';
 
 export function Greetings() {
-  const hour = new Date().getHours();
+  const now = dayjs();
+  const hour = now.hour();
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
   return (
@@ -11,11 +13,7 @@ export function Greetings() {
         <p className="hook">Here&apos;s your money at a glance for today.</p>
       </div>
       <span className="greeting-date">
-        {new Intl.DateTimeFormat('en', {
-          weekday: 'long',
-          month: 'long',
-          day: 'numeric',
-        }).format(new Date())}
+        {now.format('dddd, MMMM D')}
       </span>
     </div>
   )
