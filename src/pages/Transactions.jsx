@@ -41,15 +41,6 @@ export function Transactions() {
           <div className="activity-toolbar">
             <h2 id="activity-title">All Activity</h2>
             <div className="activity-actions">
-              <label className="activity-date">
-                <span className="sr-only">Filter transactions by date</span>
-                <input
-                  type="date"
-                  value={selectedDate}
-                  onChange={(event) => setSelectedDate(event.target.value)}
-                />
-              </label>
-
               <div className="filter-control">
                 <button
                   className={`activity-button filter-button${filtersOpen ? " is-open" : ""}`}
@@ -66,6 +57,15 @@ export function Transactions() {
                 </button>
                 {filtersOpen && (
                   <div className="filter-popover" id="transaction-filters">
+                    <label className="activity-date">
+                      Date
+                      <input
+                        type="date"
+                        aria-label="Filter by date"
+                        value={selectedDate}
+                        onChange={(event) => setSelectedDate(event.target.value)}
+                      />
+                    </label>
                     <label>
                       Method
                       <select
