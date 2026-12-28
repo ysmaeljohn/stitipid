@@ -1,0 +1,27 @@
+.greeting-container {
+  grid-column: 1 / -1;
+  position: relative;
+  margin: 70px 0 28px;
+}
+
+.greeting {
+  margin: 0;
+  font-family: 'Inria Serif', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.greeting span {
+  color: #0075ac;
+}
+
+.hook {
+  margin: 12px 0 0;
+  color: #3d3d3d;
+  font-family: 'Inria Serif', serif;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.2;
+}

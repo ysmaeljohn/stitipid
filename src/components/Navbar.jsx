@@ -1,3 +1,4 @@
+import { Link, useLocation } from 'react-router';
 import './Navbar.css'
 
 const iconProps = {
@@ -13,7 +14,7 @@ const iconProps = {
 const navigationItems = [
   {
     label: 'Home',
-    active: true,
+    link: '/',
     icon: (
       <svg {...iconProps}>
         <path d="M4.5 14.5 16 4.75l11.5 9.75" />
@@ -22,7 +23,8 @@ const navigationItems = [
     ),
   },
   {
-    label: 'Transfers',
+    label: 'Transactions',
+    link: '/transactions',
     icon: (
       <svg {...iconProps}>
         <path d="M4 11h22m0 0-6-6m6 6-6 6M28 21H6m0 0 6-6m-6 6 6 6" />
@@ -31,6 +33,7 @@ const navigationItems = [
   },
   {
     label: 'Cards',
+    link: '/cards',
     icon: (
       <svg {...iconProps}>
         <rect x="2.5" y="6" width="27" height="20" rx="3" />
@@ -40,6 +43,7 @@ const navigationItems = [
   },
   {
     label: 'Savings goals',
+    link: '/savings-goals',
     icon: (
       <svg {...iconProps}>
         <path d="M23.5 5.5A13 13 0 1 0 28 15" />
@@ -51,6 +55,7 @@ const navigationItems = [
   },
   {
     label: 'Withdraw',
+    link: '/withdraw',
     icon: (
       <svg {...iconProps}>
         <rect x="2.5" y="4.5" width="27" height="16" rx="1" />
@@ -61,6 +66,7 @@ const navigationItems = [
   },
   {
     label: 'Wallet',
+    link: '/wallet',
     icon: (
       <svg {...iconProps}>
         <rect x="7" y="4" width="22" height="17" rx="2" />
@@ -72,6 +78,7 @@ const navigationItems = [
     ),
   }, {
     label: 'User',
+    link: '/user',
     icon: (
       <svg {...iconProps}>
         <circle cx="16" cy="10" r="6" />
@@ -100,22 +107,28 @@ function ThemeIcon() {
 }
 
 export function Navbar() {
+  const { pathname } = useLocation();
+
   return (
     <aside className="navbar" aria-label="Main sidebar">
       <div className="navbar-avatar" aria-hidden="true" />
 
       <nav className="navbar-links" aria-label="Main navigation">
-        {navigationItems.map(({ label, active, icon }) => (
-          <button
-            className={`navbar-button${active ? ' is-active' : ''}`}
-            type="button"
-            aria-label={label}
-            aria-current={active ? 'page' : undefined}
-            key={label}
-          >
-            {icon}
-          </button>
-        ))}
+        {navigationItems.map(({ label, icon, link}) => {
+          const active = pathname === link;
+
+          return (
+            <Link
+              to={link}
+              className={`navbar-button${active ? ' is-active' : ''}`}
+              aria-label={label}
+              aria-current={active ? 'page' : undefined}
+              key={label}
+            >
+              {icon}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="navbar-footer">
