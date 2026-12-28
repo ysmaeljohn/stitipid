@@ -27,11 +27,53 @@
   line-height: 1.2;
 }
 
-.greeting-date {
-  padding-bottom: 3px;
-  color: #778198;
+.greeting-month-control {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px;
+  border: 1px solid #e1e5ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #465166;
   font-size: 13px;
-  white-space: nowrap;
+  font-weight: 600;
+  justify-content: space-between;
+  width: 240px;
+}
+
+.month-navigation-button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #68748a;
+  cursor: pointer;
+}
+
+.month-navigation-button:hover {
+  background: #f0f2f8;
+  color: #4d50bd;
+}
+
+.month-navigation-button:focus-visible {
+  outline: 2px solid #4d50bd;
+  outline-offset: 1px;
+}
+
+.month-navigation-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 @media (max-width: 600px) {

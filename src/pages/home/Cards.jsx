@@ -19,16 +19,16 @@ function FlowIcon({ direction }) {
   );
 }
 
-export function Cards() {
+export function Cards({ selectedMonth }) {
   const allCompletedIncome = transactions
     .filter((transaction) => transaction.direction === 'income')
     .reduce((total, transaction) => total + transaction.amountValue, 0);
   const allCompletedExpenses = transactions
     .filter((transaction) => transaction.direction === 'expense')
     .reduce((total, transaction) => total + transaction.amountValue, 0);
-  const currentDate = dayjs();
-  const currentMonthLabel = currentDate.format('MMMM YYYY');
-  const currentMonthKey = currentDate.format('YYYY-MM');
+  const currentMonthLabel = selectedMonth.format('MMMM YYYY');
+  const currentMonthKey = selectedMonth.format('YYYY-MM');
+  const currentBalancePeriod = dayjs().format('MMMM YYYY');
   const currentMonthTransactions = transactions.filter((transaction) => (
     transaction.date.startsWith(currentMonthKey)
   ));
@@ -44,7 +44,7 @@ export function Cards() {
     {
       label: 'Balance',
       amount: balance,
-      period: `As of ${currentMonthLabel}`,
+      period: `As of ${currentBalancePeriod}`,
       detail: 'Available balance',
       icon: 'balance',
       type: 'balance',

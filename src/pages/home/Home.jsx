@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Header } from '../../components/Header';
 import { Navbar } from '../../components/Navbar';
 import { Greetings } from './Greetings';
@@ -29,30 +30,33 @@ function getCategoryBreakdown(expenses) {
 }
 
 export function Home() {
-  const currentDate = dayjs();
-
-  const currentMonthKey = currentDate.format('YYYY-MM');
+  const [selectedMonth, setSelectedMonth] = useState(() => dayjs().startOf('month'));
+  const selectedMonthKey = selectedMonth.format('YYYY-MM');
   const currentMonthTransactions = transactions.filter((transaction) => (
-    transaction.date.startsWith(currentMonthKey)
+    transaction.date.startsWith(selectedMonthKey)
   ));
 
   const expenses = currentMonthTransactions
     .filter((transaction) => transaction.direction === 'expense');
 
-
-
   const today = getLocalDateString();
-  const todaysExpenses = expenses.filter((transaction) => transaction.date === today);
+  const todaysExpenses = transactions.filter((transaction) => (
+    transaction.date === today && transaction.direction === 'expense'
+  ));
   const categoryBreakdown = getCategoryBreakdown(expenses);
+
+  function changeMonth(monthOffset) {
+    setSelectedMonth((month) => month.add(monthOffset, 'month'));
+  }
 
   return (
     <div className="home">
       <Navbar />
       <section className="home-main" aria-label="Financial overview">
         <Header />
-        <Greetings />
+        <Greetings selectedMonth={selectedMonth} onMonthChange={changeMonth} />
 
-        <Cards/>
+        <Cards selectedMonth={selectedMonth} />
 
         <DashboardPanels categoryBreakdown={categoryBreakdown} todaysExpenses={todaysExpenses} today={today} />
       </section>
