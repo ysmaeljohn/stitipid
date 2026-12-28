@@ -168,19 +168,7 @@
   font-weight: 700;
 }
 
-.expense-heading-icon {
-  background: #fff0ef;
-  color: #ce554e;
-}
 
-.expense-heading-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
 
 .category-list,
 .expense-list {

@@ -10,7 +10,7 @@ export function Greetings() {
     <div className="greeting-container">
       <div>
         <h1 className="greeting">{greeting}, <span>Juan</span>!</h1>
-        <p className="hook">Here&apos;s your money at a glance for today.</p>
+        <p className="hook">Have you received your stipend yet?</p>
       </div>
       <span className="greeting-date">
         {now.format('dddd, MMMM D')}

@@ -1,28 +1,12 @@
 import { Header } from '../../components/Header';
 import { Navbar } from '../../components/Navbar';
-import { openingBalance, transactions } from '../../data/transactions';
-import dayjs from 'dayjs';
 import { Greetings } from './Greetings';
+import { Cards } from './Cards';
+import { transactions } from '../../data/transactions';
+import dayjs from 'dayjs';
 import { formatCurrency } from '../../../utils/formatCurrency';
 import { getLocalDateString } from '../../../utils/getDate';
 import './Home.css';
-
-function FlowIcon({ direction }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      {direction === 'up' ? (
-        <path d="M7 17 17 7M7 7h10v10" />
-      ) : direction === 'down' ? (
-        <path d="m7 7 10 10M7 17h10V7" />
-      ) : (
-        <>
-          <rect x="3.5" y="6" width="17" height="13" rx="2.5" />
-          <path d="M3.5 10h17m-5 5h2" />
-        </>
-      )}
-    </svg>
-  );
-}
 
 function getCategoryBreakdown(expenses) {
   const totals = expenses.reduce((categories, transaction) => {
@@ -32,6 +16,7 @@ function getCategoryBreakdown(expenses) {
     );
     return categories;
   }, new Map());
+
   const totalExpenses = expenses.reduce((total, transaction) => total + transaction.amountValue, 0);
 
   return [...totals.entries()]
@@ -45,78 +30,29 @@ function getCategoryBreakdown(expenses) {
 
 export function Home() {
   const currentDate = dayjs();
-  const currentMonthLabel = currentDate.format('MMMM YYYY');
+
   const currentMonthKey = currentDate.format('YYYY-MM');
   const currentMonthTransactions = transactions.filter((transaction) => (
     transaction.date.startsWith(currentMonthKey)
   ));
-  const income = currentMonthTransactions
-    .filter((transaction) => transaction.direction === 'income')
-    .reduce((total, transaction) => total + transaction.amountValue, 0);
+
   const expenses = currentMonthTransactions
     .filter((transaction) => transaction.direction === 'expense');
-  const expenseTotal = expenses.reduce((total, transaction) => total + transaction.amountValue, 0);
-  const allCompletedIncome = transactions
-    .filter((transaction) => transaction.direction === 'income')
-    .reduce((total, transaction) => total + transaction.amountValue, 0);
-  const allCompletedExpenses = transactions
-    .filter((transaction) => transaction.direction === 'expense')
-    .reduce((total, transaction) => total + transaction.amountValue, 0);
-  const balance = openingBalance + allCompletedIncome - allCompletedExpenses;
+
+
+
   const today = getLocalDateString();
   const todaysExpenses = expenses.filter((transaction) => transaction.date === today);
   const categoryBreakdown = getCategoryBreakdown(expenses);
-  const summaryCards = [
-    {
-      label: 'Balance',
-      amount: balance,
-      period: `As of ${currentMonthLabel}`,
-      detail: 'Available balance',
-      icon: 'balance',
-      type: 'balance',
-    },
-    {
-      label: 'Income',
-      amount: income,
-      period: currentMonthLabel,
-      detail: 'Completed incoming transactions',
-      icon: 'up',
-      type: 'income',
-    },
-    {
-      label: 'Expenses',
-      amount: expenseTotal,
-      period: currentMonthLabel,
-      detail: 'Completed outgoing transactions',
-      icon: 'down',
-      type: 'expenses',
-    },
-  ];
 
   return (
-    <main className="home">
+    <div className="home">
       <Navbar />
       <section className="home-main" aria-label="Financial overview">
         <Header />
         <Greetings />
 
-        <section className="summary-grid" aria-label="Balance, income, and expenses">
-          {summaryCards.map(({ label, amount, period, detail, icon, type }) => (
-            <article className={`summary-card summary-${type}`} key={label}>
-              <div className="summary-card-top">
-                <div>
-                  <h2>{label}</h2>
-                  <p className="summary-period">{period}</p>
-                </div>
-                <span className="summary-icon">
-                  <FlowIcon direction={icon} />
-                </span>
-              </div>
-              <p className="summary-amount">{formatCurrency(amount)}</p>
-              <p className="summary-detail">{detail}</p>
-            </article>
-          ))}
-        </section>
+        <Cards/>
 
         <section className="dashboard-panels" aria-label="Spending activity">
           <article className="dashboard-card category-card">
@@ -169,9 +105,7 @@ export function Home() {
                   </time>
                 </p>
               </div>
-              <span className="card-heading-icon expense-heading-icon" aria-hidden="true">
-                <FlowIcon direction="down" />
-              </span>
+
             </div>
             {todaysExpenses.length > 0 ? (
               <ul className="expense-list">
@@ -198,6 +132,6 @@ export function Home() {
           </article>
         </section>
       </section>
-    </main>
+    </div>
   );
 }
