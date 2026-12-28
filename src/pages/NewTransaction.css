@@ -1,0 +1,174 @@
+.new-transaction-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #e8ebf1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(27, 38, 63, 0.035);
+}
+
+.new-transaction-heading {
+  margin-bottom: 20px;
+}
+
+.new-transaction-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.new-transaction-heading p {
+  margin: 5px 0 0;
+  color: #7a8497;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.transaction-form {
+  display: grid;
+  gap: 15px;
+}
+
+.transaction-type-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.transaction-type-fieldset legend,
+.transaction-form-field {
+  color: #586276;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transaction-type-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.transaction-type-option {
+  height: 36px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #fff;
+  color: #596477;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.transaction-type-option.is-selected {
+  border-color: #e5a29e;
+  background: #fff3f2;
+  color: #be4d47;
+}
+
+.transaction-type-option:last-child.is-selected {
+  border-color: #94c9a7;
+  background: #eef8f1;
+  color: #287c4d;
+}
+
+.transaction-form-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.transaction-form-field > input,
+.transaction-form-field > select,
+.transaction-form-field > textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 9px 10px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #273248;
+  font: inherit;
+  font-size: 13px;
+}
+
+.transaction-form-field > textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.transaction-form-field > input:focus,
+.transaction-form-field > select:focus,
+.transaction-form-field > textarea:focus,
+.transaction-amount-input:focus-within {
+  border-color: #9da9e8;
+  box-shadow: 0 0 0 3px rgba(77, 80, 189, 0.1);
+}
+
+.transaction-amount-input {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  color: #7a8497;
+}
+
+.transaction-amount-input input {
+  width: 100%;
+  min-width: 0;
+  height: 37px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #273248;
+  font: inherit;
+  font-size: 13px;
+}
+
+.transaction-amount-input input:focus {
+  box-shadow: none;
+}
+
+.transaction-submit-button {
+  min-height: 40px;
+  border: 1px solid #4d50bd;
+  border-radius: 7px;
+  background: #4d50bd;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.transaction-submit-button:hover {
+  border-color: #3c3fa3;
+  background: #3c3fa3;
+}
+
+.transaction-submit-button:focus-visible,
+.transaction-type-option:focus-visible {
+  outline: 3px solid rgba(67, 93, 214, 0.22);
+  outline-offset: 2px;
+}
+
+.transaction-form-message {
+  min-height: 16px;
+  margin: -7px 0 0;
+  color: #338354;
+  font-size: 12px;
+}
+
+.transaction-form-message.is-error {
+  color: #c04a45;
+}

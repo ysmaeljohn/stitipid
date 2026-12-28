@@ -36,6 +36,20 @@
   font-weight: 400;
 }
 
+.transactions-workspace {
+  display: grid;
+  grid-template-columns: minmax(270px, 320px) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.activity-heading p {
+  margin: 5px 0 0;
+  color: #7a8497;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .activity-section {
   min-width: 0;
 }
@@ -55,6 +69,14 @@
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.2px;
+}
+
+.activity-heading {
+  min-width: 0;
+}
+
+.activity-heading p {
+  margin-top: 4px;
 }
 
 .activity-actions {
@@ -327,10 +349,20 @@
   font-size: 12px;
 }
 
+@media (max-width: 1100px) {
+  .transactions-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 900px) {
   .transactions-main {
     padding-right: 24px;
     padding-left: 24px;
+  }
+
+  .transactions-workspace {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .activity-table {
