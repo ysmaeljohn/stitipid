@@ -3,17 +3,372 @@
   grid-template-columns: auto minmax(0, 1fr);
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: #e8f4fa;
+  background-color: #f3f6fa;
 }
 
 .transactions-main {
   min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 12px 40px;
+  padding: 12px 40px 40px;
 }
 
-.transactions-main h1 {
-  margin: 48px 28px;
-  color: #545454;
+.transactions-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 22px 0 22px;
+}
+
+.transactions-title h1 {
+  margin: 0;
+  color: #172033;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.transactions-title h2 {
+  margin: 0;
+  color: #778198;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.activity-section {
+  min-width: 0;
+}
+
+.activity-toolbar {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.activity-toolbar h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.activity-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.activity-date input,
+.activity-button {
+  height: 38px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  background: #fff;
+  color: #3d4658;
+  font: inherit;
+  font-size: 13px;
+}
+
+.activity-date input {
+  max-width: 158px;
+  padding: 0 10px;
+  color-scheme: light;
+}
+
+.activity-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.activity-button:hover {
+  border-color: #aeb8c9;
+  background: #f8faff;
+}
+
+.activity-button:focus-visible,
+.activity-date input:focus-visible,
+.filter-popover select:focus-visible,
+.clear-filters:focus-visible {
+  outline: 3px solid rgba(67, 93, 214, 0.22);
+  outline-offset: 2px;
+}
+
+.filter-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.filter-button.is-open {
+  border-color: #a9b5ed;
+  background: #f6f7ff;
+}
+
+.filter-control {
+  position: relative;
+}
+
+.filter-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4a56c7;
+}
+
+.export-button {
+  border-color: #4d50bd;
+  background: #4d50bd;
+  color: #fff;
+  font-weight: 600;
+}
+
+.export-button:hover {
+  border-color: #3c3fa3;
+  background: #3c3fa3;
+}
+
+.filter-popover {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  width: 220px;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e4e8f0;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(27, 38, 63, 0.14);
+}
+
+.filter-popover label {
+  display: grid;
+  gap: 6px;
+  color: #586276;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-popover select {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid #dfe4ec;
+  border-radius: 6px;
+  background: #fff;
+  color: #273248;
+  font: inherit;
+  font-size: 13px;
+}
+
+.clear-filters {
+  justify-self: start;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #4d50bd;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activity-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e8ebf1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(27, 38, 63, 0.035);
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #424b5d;
+  font-size: 13px;
+  text-align: left;
+}
+
+.activity-table th {
+  height: 46px;
+  padding: 0 17px;
+  border-bottom: 1px solid #edf0f4;
+  background: #fbfcfe;
+  color: #7a8497;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.activity-table td {
+  height: 64px;
+  padding: 8px 17px;
+  border-bottom: 1px solid #eff1f5;
+  white-space: nowrap;
+}
+
+.activity-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.activity-table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.transaction-date,
+.transaction-category {
+  color: #737d90;
+}
+
+.transaction-recipient {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.method-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f2f8;
+  color: #49516c;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.recipient-name,
+.recipient-method {
+  display: block;
+}
+
+.recipient-name {
+  color: #273248;
+  font-weight: 600;
+}
+
+.recipient-method {
+  margin-top: 3px;
+  color: #8992a2;
+  font-size: 11px;
+}
+
+.transaction-type {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 20px;
+  background: #f0f2f6;
+  color: #5f6879;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.type-income {
+  background: #eef7f1;
+  color: #338354;
+}
+
+.type-expense {
+  background: #fff0ef;
+  color: #c04a45;
+}
+
+.amount-heading,
+.transaction-amount {
+  text-align: right;
+}
+
+.transaction-amount {
+  color: #273248;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount-income {
+  color: #338354;
+}
+
+.amount-expense {
+  color: #c04a45;
+}
+
+.empty-activity {
+  height: 110px !important;
+  color: #778198;
+  text-align: center;
+}
+
+.activity-count {
+  margin: 12px 2px 0;
+  color: #7a8497;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .transactions-main {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .activity-table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 600px) {
+  .transactions-main {
+    padding: 12px 16px 28px;
+  }
+
+  .transactions-title {
+    margin-top: 12px;
+  }
+
+  .activity-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .activity-date {
+    flex: 1 1 150px;
+  }
+
+  .activity-date input {
+    width: 100%;
+    max-width: none;
+  }
+
+  .filter-popover {
+    right: auto;
+    left: 0;
+  }
 }
