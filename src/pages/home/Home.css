@@ -1,20 +1,10 @@
-.home {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  min-height: 100vh;
-  min-height: 100dvh;
-  background-color: #f3f6fa;
-}
-
 .home-main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
   gap: 20px;
   min-width: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 82px 40px 40px;
+  padding: 32px 40px 40px;
 }
 
 @media (max-width: 1100px) {
@@ -28,6 +18,6 @@
   .home-main {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    padding: 76px 18px 26px;
+    padding: 26px 18px 26px;
   }
 }

@@ -31,7 +31,6 @@ export const navigationItems = [
   {
     label: 'Savings goals',
     link: '/savings',
-
     icon: (
       <svg {...iconProps}>
         <rect x="2.5" y="6" width="27" height="20" rx="3" />

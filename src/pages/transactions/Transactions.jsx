@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Header } from "../../components/Header";
-import { Navbar } from "../../components/Navbar";
+import { PageLayout } from "../../components/PageLayout";
 import { NewTransaction } from "./NewTransaction";
 import { transactions } from "../../data/transactions";
 import { formatCurrency } from "../../../utils/formatCurrency";
@@ -39,16 +38,13 @@ export function Transactions() {
   }
 
   return (
-    <div className="transactions-page">
-      <Navbar />
-      <main className="transactions-main">
-        <Header />
-        <div className="transactions-title">
-          <h1>Transactions</h1>
-          <h2>All transactions history</h2>
-        </div>
+    <PageLayout mainClassName="transactions-main">
+      <div className="transactions-title">
+        <h1>Transactions</h1>
+        <h2>All transactions history</h2>
+      </div>
 
-        <div className="transactions-workspace">
+      <div className="transactions-workspace">
           <NewTransaction
             categories={categories}
             methods={methods}
@@ -188,8 +184,7 @@ export function Transactions() {
               Showing {filteredTransactions.length} of {transactionRows.length} transactions
             </p>
           </section>
-        </div>
-      </main>
-    </div>
+      </div>
+    </PageLayout>
   );
 }

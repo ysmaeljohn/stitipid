@@ -1,0 +1,31 @@
+.page-layout {
+  display: grid;
+  grid-template-areas:
+    "navbar header"
+    "navbar main";
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-rows: 70px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #f3f6fa;
+}
+
+.page-layout > .navbar {
+  grid-area: navbar;
+  grid-row: 1 / span 2;
+}
+
+.page-layout > .header {
+  grid-area: header;
+}
+
+.page-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .page-layout {
+    grid-template-rows: 64px minmax(0, 1fr);
+  }
+}

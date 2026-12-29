@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Header } from '../../components/Header';
-import { Navbar } from '../../components/Navbar';
+import { PageLayout } from '../../components/PageLayout';
 import { Greetings } from './Greetings';
 import { Cards } from './Cards';
 import { DashboardPanels } from './DashboardPanels';
@@ -53,16 +52,12 @@ export function Home() {
   }
 
   return (
-    <div className="home">
-      <Navbar />
-      <section className="home-main" aria-label="Financial overview">
-        <Header />
-        <Greetings selectedMonth={selectedMonth} onMonthChange={changeMonth} />
+    <PageLayout mainClassName="home-main" mainLabel="Financial overview">
+      <Greetings selectedMonth={selectedMonth} onMonthChange={changeMonth} />
 
-        <Cards selectedMonth={selectedMonth} />
+      <Cards selectedMonth={selectedMonth} />
 
-        <DashboardPanels categoryBreakdown={categoryBreakdown} todaysExpenses={todaysExpenses} today={today} />
-      </section>
-    </div>
+      <DashboardPanels categoryBreakdown={categoryBreakdown} todaysExpenses={todaysExpenses} today={today} />
+    </PageLayout>
   );
 }

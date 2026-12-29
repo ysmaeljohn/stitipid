@@ -1,12 +1,6 @@
-import { Navbar } from "../components/Navbar";
-import { Header } from "../components/Header";
+import { PageLayout } from "../components/PageLayout";
 import "./Savings.css";
 
 export function Savings() {
-  return(
-    <div className="savings">
-      <Navbar />
-      <Header />
-    </div>
-  )
+  return <PageLayout mainClassName="savings-main" />;
 }

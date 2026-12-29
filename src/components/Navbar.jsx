@@ -25,8 +25,9 @@ export function Navbar() {
 
   return (
     <aside className="navbar" aria-label="Main sidebar">
-      <div className="navbar-avatar" aria-hidden="true">
+      <div className="navbar-brand">
         <img src="/images/StiTipid logo.png" alt="StiTipid logo" />
+        <span>StiTipid</span>
       </div>
 
       <nav className="navbar-links" aria-label="Main navigation">
@@ -42,6 +43,7 @@ export function Navbar() {
               key={label}
             >
               {icon}
+              <span>{label}</span>
             </Link>
           );
         })}
@@ -50,9 +52,11 @@ export function Navbar() {
       <div className="navbar-footer">
         <button className="navbar-button" type="button" aria-label="Help">
           <HelpIcon />
+          <span>Help</span>
         </button>
         <button className="navbar-button" type="button" aria-label="Toggle theme">
           <ThemeIcon />
+          <span>Toggle theme</span>
         </button>
       </div>
     </aside>
