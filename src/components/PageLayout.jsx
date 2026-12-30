@@ -8,8 +8,7 @@ export function PageLayout({ children, mainClassName = '', mainLabel }) {
       <Navbar />
       <Header />
       <main className={`page-main ${mainClassName}`} aria-label={mainLabel}>
-        {children}
-      </main>
+        {children}0</main>
     </div>
   );
 }
