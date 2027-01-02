@@ -20,6 +20,13 @@
   color: #4d50bd;
 }
 
+.inter-greeting {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 .hook {
   margin: 8px 0 0;
   color: #778198;
